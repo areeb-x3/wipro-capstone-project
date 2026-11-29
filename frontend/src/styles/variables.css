@@ -53,3 +53,56 @@
   --shadow-sm: 0 2px 6px rgba(45, 31, 38, 0.06);
   --shadow-md: 0 4px 14px rgba(45, 31, 38, 0.08);
 }
+
+[data-theme='dark'] {
+  /* Primary Palette (tuned for dark background legibility) */
+  --primary: #f472b6;
+  --primary-10: #f687c3;
+  --primary-20: #f9a8d4;
+  --primary-30: #fbcfe8;
+  --primary-40: #fdf2f8;
+
+  /* Surface Palette (dark background layers) */
+  --surface: #121316;
+  --surface-10: #1a1c22;
+  --surface-20: #262932;
+  --surface-30: #343844;
+  --surface-40: #444957;
+
+  /* Tonal Surface Palette */
+  --tonal: #2d1825;
+  --tonal-10: #3c1e31;
+  --tonal-20: #4d263f;
+  --tonal-30: #60304f;
+  --tonal-40: #753b60;
+
+  /* Semantic Palette */
+  --success: #22c55e;
+  --success-10: #34d399;
+  --success-20: rgba(34, 197, 94, 0.18);
+  --success-text: #86efac;
+
+  --warning: #f59e0b;
+  --warning-10: #fbbf24;
+  --warning-20: rgba(245, 158, 11, 0.18);
+  --warning-text: #fde68a;
+
+  --danger: #ef4444;
+  --danger-10: #f87171;
+  --danger-20: rgba(239, 68, 68, 0.18);
+  --danger-text: #fca5a5;
+
+  --info: #38bdf8;
+  --info-10: #60a5fa;
+  --info-20: rgba(56, 189, 248, 0.18);
+  --info-text: #bae6fd;
+
+  /* Neutral Text & Borders & Card Backgrounds */
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --white: #1a1c23;
+
+  /* Layout shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+}

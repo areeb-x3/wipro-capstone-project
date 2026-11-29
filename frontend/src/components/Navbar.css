@@ -4,6 +4,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .navbar-inner {
@@ -29,10 +30,45 @@
   color: var(--primary-10);
 }
 
+.navbar-actions {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-10);
+  border: 1px solid var(--surface-30);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  padding: 0.45rem 0.65rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--tonal);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
 .navbar-links {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* In desktop view, show theme toggle inside navbar-links or actions */
+@media (min-width: 769px) {
+  .navbar-actions {
+    display: inline-flex;
+    margin-left: auto;
+    margin-right: 0.5rem;
+  }
 }
 
 .nav-link {
@@ -44,6 +80,7 @@
   color: var(--text-main);
   font-weight: 500;
   font-size: 0.94rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-link:hover,
@@ -76,6 +113,10 @@
 }
 
 @media (max-width: 768px) {
+  .navbar-actions {
+    display: inline-flex;
+  }
+
   .menu-toggle {
     display: inline-flex;
     align-items: center;

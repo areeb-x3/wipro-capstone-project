@@ -12,12 +12,16 @@ import {
   faBars,
   faXmark,
   faUser,
+  faSun,
+  faMoon,
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
 
 export default function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -37,13 +41,24 @@ export default function Navbar() {
           <span>LearnHub</span>
         </Link>
 
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-        >
-          <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
-        </button>
+        <div className="navbar-actions">
+          <button
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+          >
+            <FontAwesomeIcon icon={isDark ? faSun : faMoon} />
+          </button>
+
+          <button
+            className="menu-toggle"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+          >
+            <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
+          </button>
+        </div>
 
         <nav className={`navbar-links ${menuOpen ? 'open' : ''}`}>
           <NavLink to="/courses" className="nav-link" onClick={closeMenu}>
