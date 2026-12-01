@@ -32,9 +32,8 @@ export default function CourseDetails() {
         setCourse(courseData);
 
         if (isAuthenticated && !isAdmin && user?.id) {
-          const enrollments = await enrollmentApi.getByStudent(user.id);
-          const found = enrollments.some((e) => String(e.courseId) === String(id));
-          setAlreadyEnrolled(found);
+          const { enrolled } = await enrollmentApi.check(user.id, id);
+          setAlreadyEnrolled(Boolean(enrolled));
         }
       } catch (err) {
         setMessage({ type: 'danger', text: err.message || 'Course not found.' });
