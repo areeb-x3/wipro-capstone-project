@@ -4,7 +4,7 @@
 
 A simple online platform where students can view available training courses and register for a course. Administrators can add, update and view courses. The objective is to build a small full-stack application using React for the frontend and Spring Boot Microservices for the backend and MySQL for Database
 
-  [![Live Website](https://img.shields.io/badge/Live_Website-Visit_Site-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://your-website-url.com)
+  [![Live Website](https://img.shields.io/badge/Deployment-Visit_Site-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://techhub-capstone-demo.vercel.app/)
   [![GitHub last commit](https://img.shields.io/github/last-commit/areeb-x3/wipro-capstone-project?style=for-the-badge&color=blue)](https://github.com/areeb-x3/wipro-capstone-project)
   [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
