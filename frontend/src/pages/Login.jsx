@@ -7,6 +7,7 @@ import {
   faCircleCheck,
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../context/AuthContext';
+import { USE_MOCK } from '../api/config';
 import './Auth.css';
 
 export default function Login() {
@@ -110,11 +111,13 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="demo-box">
-          <strong>Mock Test Accounts:</strong>
-          <p>Student: student@platform.com / password123</p>
-          <p>Admin: admin@platform.com / password123</p>
-        </div>
+        {USE_MOCK && (
+          <div className="demo-box">
+            <strong>Mock Test Accounts:</strong>
+            <p>Student: student@platform.com / password123</p>
+            <p>Admin: admin@platform.com / password123</p>
+          </div>
+        )}
 
         <p className="auth-footer">
           Don't have an account? <Link to="/register">Register here</Link>

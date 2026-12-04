@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { authApi } from '../api/apiService';
 
 const AuthContext = createContext(null);
@@ -8,6 +8,24 @@ export const AuthProvider = ({ children }) => {
     const saved = localStorage.getItem('user');
     return saved ? JSON.parse(saved) : null;
   });
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    authApi
+      .getMe()
+      .then((me) => {
+        if (me) {
+          localStorage.setItem('user', JSON.stringify(me));
+          setUser(me);
+        }
+      })
+      .catch(() => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        setUser(null);
+      });
+  }, []);
 
   const login = async (credentials) => {
     const data = await authApi.login(credentials);

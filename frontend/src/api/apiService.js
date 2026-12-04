@@ -63,13 +63,34 @@ export const authApi = {
     });
     return res.data;
   },
+
+  getAllUsers: async () => {
+    if (USE_MOCK) {
+      return getMockData('mock_users', initialUsers).map(({ password: _, ...u }) => u);
+    }
+    const res = await axios.get(`${API_URLS.AUTH_SERVICE}/users/`, {
+      headers: getAuthHeader(),
+    });
+    return res.data;
+  },
 };
 
 // ================= COURSE SERVICE =================
 export const courseApi = {
-  getAll: async () => {
-    if (USE_MOCK) return getMockData('mock_courses', initialCourses);
-    const res = await axios.get(`${API_URLS.COURSE_SERVICE}/courses`);
+  getAll: async (search = '') => {
+    if (USE_MOCK) {
+      const courses = getMockData('mock_courses', initialCourses);
+      if (!search.trim()) return courses;
+      const q = search.trim().toLowerCase();
+      return courses.filter(
+        (c) =>
+          c.title.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q) ||
+          c.trainer.toLowerCase().includes(q)
+      );
+    }
+    const params = search.trim() ? { search: search.trim() } : {};
+    const res = await axios.get(`${API_URLS.COURSE_SERVICE}/courses`, { params });
     return res.data;
   },
 
@@ -85,29 +106,31 @@ export const courseApi = {
   },
 
   create: async (courseData) => {
+    const payload = { ...courseData, fee: Number(courseData.fee) };
     if (USE_MOCK) {
       const courses = getMockData('mock_courses', initialCourses);
-      const newCourse = { id: Date.now(), ...courseData, fee: Number(courseData.fee) };
+      const newCourse = { id: Date.now(), ...payload };
       courses.push(newCourse);
       saveMockData('mock_courses', courses);
       return newCourse;
     }
-    const res = await axios.post(`${API_URLS.COURSE_SERVICE}/courses`, courseData, {
+    const res = await axios.post(`${API_URLS.COURSE_SERVICE}/courses`, payload, {
       headers: getAuthHeader(),
     });
     return res.data;
   },
 
   update: async (id, courseData) => {
+    const payload = { ...courseData, fee: Number(courseData.fee) };
     if (USE_MOCK) {
       const courses = getMockData('mock_courses', initialCourses);
       const updated = courses.map((c) =>
-        String(c.id) === String(id) ? { ...c, ...courseData, fee: Number(courseData.fee) } : c
+        String(c.id) === String(id) ? { ...c, ...payload } : c
       );
       saveMockData('mock_courses', updated);
       return updated.find((c) => String(c.id) === String(id));
     }
-    const res = await axios.put(`${API_URLS.COURSE_SERVICE}/courses/${id}`, courseData, {
+    const res = await axios.put(`${API_URLS.COURSE_SERVICE}/courses/${id}`, payload, {
       headers: getAuthHeader(),
     });
     return res.data;
@@ -140,6 +163,21 @@ export const enrollmentApi = {
     return res.data;
   },
 
+  check: async (studentId, courseId) => {
+    if (USE_MOCK) {
+      const enrollments = getMockData('mock_enrollments', initialEnrollments);
+      const enrolled = enrollments.some(
+        (e) => String(e.studentId) === String(studentId) && String(e.courseId) === String(courseId)
+      );
+      return { enrolled };
+    }
+    const res = await axios.get(`${API_URLS.ENROLLMENT_SERVICE}/enrollments/check`, {
+      params: { studentId, courseId },
+      headers: getAuthHeader(),
+    });
+    return res.data;
+  },
+
   enroll: async ({ studentId, courseId }) => {
     if (USE_MOCK) {
       const enrollments = getMockData('mock_enrollments', initialEnrollments);
@@ -161,7 +199,7 @@ export const enrollmentApi = {
     }
     const res = await axios.post(
       `${API_URLS.ENROLLMENT_SERVICE}/enrollments`,
-      { studentId, courseId },
+      { studentId, courseId: Number(courseId) },
       { headers: getAuthHeader() }
     );
     return res.data;
