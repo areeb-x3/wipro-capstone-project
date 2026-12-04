@@ -2,18 +2,15 @@
 
 A simple online platform where students can view available training courses and register for a course. Administrators can add, update and view courses. The objective is to build a small full-stack application using React for the frontend and Spring Boot Microservices for the backend and MySQL for Database
 
+## Screenshots
+
+![Courses Page](./screenshots/courses.png)
+
+More screenshots can be found in [Screenshots README.md](./screenshots/README.md)
+
 ## Documentation
 
-Start at [Documentation Home](./docs/HOME.md) or jump directly to a topic:
-
-- **Backend**
-  - [Microservices & Database](./docs/microservices.md)
-  - [REST API Reference](./docs/api.md)
-  - [Backend Testing](./docs/testing.md)
-- **Frontend**
-  - [Architecture, Routing & Contexts](./docs/architecture.md)
-  - [Pages & Components](./docs/pages-and-components.md)
-  - [API Layer & Testing](./docs/api-and-testing.md)
+Start at [Documentation Home](./docs/HOME.md)
 
 ## Architecture
 
